@@ -8,8 +8,8 @@
         <link rel='icon' href='./Profile%20Picture.png'>
         <link rel='stylesheet' href="https://caretparrot.github.io/papaya-palettes/default.css">
         <script src="./math-plus.js"></script>
-        <script defer src="./components.js"></script>
-        <script defer src="./script.js"></script>
+        <script type="module" src="./components.js"></script>
+        <script type="module" src="./page-group.js"></script>
     </head>
 
     <body>
@@ -27,13 +27,6 @@
             <p>Hahaha this is not empty...</p>
             <button id="previousPage" onclick="pg.changePage('homePage')">Previous Page</button>
         </div>
-
-        <script defer>
-            let slideshow = new SlideShow(document.getElementById("slideshow"));
-            slideshow.clickable();
-
-            let pg = new PageGroup("page");
-        </script>
     </body>
 
 </html>

@@ -1,6 +1,6 @@
 "use strict";
 
-class Database {
+export class Database {
     #data;
     /**
      * @type {string[]}
@@ -135,7 +135,7 @@ class Database {
     }
 }
 
-class TableView extends HTMLElement {
+export class TableView extends HTMLElement {
     /**
      * @type {Database}
      */
@@ -208,7 +208,7 @@ class TableView extends HTMLElement {
     }
 }
 
-class NavBar extends HTMLElement {
+export class NavBar extends HTMLElement {
     static observedAttributes = ["links"];
     constructor() {
         super();
@@ -233,7 +233,7 @@ class NavBar extends HTMLElement {
     }
 }
 
-class ToggleButton extends HTMLButtonElement {
+export class ToggleButton extends HTMLButtonElement {
     static observedAttributes = ["on", "on-text", "off-text", "onclick"];
 
     constructor() {
@@ -276,7 +276,7 @@ class ToggleButton extends HTMLButtonElement {
     }
 }
 
-class Slideshow extends HTMLElement {
+export class Slideshow extends HTMLElement {
     static observedAttributes = ["display-type", "clickable"];
 
     /**
