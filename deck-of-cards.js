@@ -3,28 +3,42 @@
 import { RandomPlus } from "./random-plus.js";
 
 export class DeckOfCards {
-    #cards;
     /**
-     * @type {any}
+     * @type {string[]}
+     */
+    #cards;
+
+    /**
+     * @typedef {Object} DeckOfCardsStats
+     * @property {number} count
+     */
+
+    /**
+     * @type {DeckOfCardsStats}
      */
     #stats;
 
-    static #values = [
+    static #cardValues = [
         "Ace", "Two", "Three", "Four",
         "Five", "Six", "Seven", "Eight",
         "Nine", "Ten", "Jack", "Queen", "King"
     ];
 
-    static #suits = ["Spades", "Diamonds", "Clubs", "Hearts"];
+    static #cardSuits = ["Spades", "Diamonds", "Clubs", "Hearts"];
 
     constructor(sorted = true) {
         this.#cards = [];
-        this.#stats = {};
-        this.#stats["count"] = 52;
+        this.#stats = {
+            count: 52
+        };
 
-        for (let i = 0; i < DeckOfCards.#suits.length; i++) {
-            for (let j = 0; j < DeckOfCards.#values.length; j++) {
-                this.#cards.push(`${DeckOfCards.#values[j]} of ${DeckOfCards.#suits[i]}`);
+        this.fill(sorted);
+    }
+
+    fill(sorted = true) {
+        for (let i = 0; i < DeckOfCards.#cardSuits.length; i++) {
+            for (let j = 0; j < DeckOfCards.#cardValues.length; j++) {
+                this.#cards.push(`${DeckOfCards.#cardValues[j]} of ${DeckOfCards.#cardSuits[i]}`);
             }
         }
 
@@ -63,5 +77,9 @@ export class DeckOfCards {
 
     drawTop() {
         return this.#cards.shift();
+    }
+
+    drawBottom() {
+        return this.#cards.pop();
     }
 }
