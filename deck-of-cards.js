@@ -5,7 +5,7 @@ import { RandomPlus } from "./random-plus.js";
 export class DeckOfCards {
     #cards;
     /**
-     * @type {object}
+     * @type {any}
      */
     #stats;
 
@@ -20,7 +20,6 @@ export class DeckOfCards {
     constructor(sorted = true) {
         this.#cards = [];
         this.#stats = {};
-        // @ts-expect-error
         this.#stats["count"] = 52;
 
         for (let i = 0; i < DeckOfCards.#suits.length; i++) {
@@ -58,8 +57,7 @@ export class DeckOfCards {
     }
 
     get stats() {
-        // @ts-ignore
-        this.#stats["count"] = this.#cards.length;
+        this.#stats.count = this.#cards.length;
         return this.#stats;
     }
 

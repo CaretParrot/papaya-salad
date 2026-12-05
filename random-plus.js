@@ -2,16 +2,21 @@
 
 export class RandomPlus {
     /**
+     * Returns a random integer between min and max. Setting maxInclusive true allows the function 
+     * to generate the max value.
      * 
      * @param {number} min 
      * @param {number} max 
      * @returns {number}
      */
-    static randomInteger(min, max) {
-        return Math.floor(Math.random() * (max + 1)) + min;
+    static randomInteger(min, max, maxInclusive = false) {
+        return maxInclusive ?
+            Math.floor(Math.random() * (max - min)) + min :
+            Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
     /**
+     * Generates a random floating point number between min (inclusive) and max (exclusive).
      * 
      * @param {number} min 
      * @param {number} max 
@@ -22,6 +27,7 @@ export class RandomPlus {
     }
 
     /**
+     * Returns a random card from a standard deck of 52 playing cards.
      * 
      * @returns {string}
      */
@@ -70,6 +76,8 @@ export class RandomPlus {
     }
 
     /**
+     * Flips a coin and returns Heads or Tails, which an equal chance of both.
+     * 
      * @returns {string}
      */
     static coinFlip() {
@@ -77,6 +85,8 @@ export class RandomPlus {
     }
 
     /**
+     * Returns true or false randomly, with an equal chance of both.
+     * 
      * @returns {boolean}
      */
     static booleanFlip() {
