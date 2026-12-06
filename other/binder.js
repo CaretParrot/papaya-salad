@@ -1,5 +1,3 @@
-"use strict";
-
 export class Binder {
     #masterVal;
     #mapping;

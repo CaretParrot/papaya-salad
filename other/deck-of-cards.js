@@ -1,7 +1,3 @@
-"use strict";
-
-import { RandomPlus } from "./random-plus.js";
-
 export class DeckOfCards {
     /**
      * @type {string[]}
@@ -31,11 +27,21 @@ export class DeckOfCards {
         this.#stats = {
             count: 52
         };
-
         this.fill(sorted);
     }
 
+    /**
+     * Adds all of the standard 52 cards to the deck, shuffling them if specified. Updates the deck 
+     * statistics.
+     * 
+     * @param {boolean} sorted 
+     */
     fill(sorted = true) {
+        this.#cards = [];
+        this.#stats = {
+            count: 52
+        };
+
         for (let i = 0; i < DeckOfCards.#cardSuits.length; i++) {
             for (let j = 0; j < DeckOfCards.#cardValues.length; j++) {
                 this.#cards.push(`${DeckOfCards.#cardValues[j]} of ${DeckOfCards.#cardSuits[i]}`);
@@ -47,9 +53,12 @@ export class DeckOfCards {
         }
     }
 
+    /**
+     * Shuffles all the cards randomly.
+     */
     shuffle() {
         for (let i = this.#cards.length - 1; i > 0; i--) {
-            let randomIndex = RandomPlus.randomInteger(0, i + 1);
+            let randomIndex = Math.floor(Math.random() * (i + 1));
             let temp = this.#cards[i];
             this.#cards[i] = this.#cards[randomIndex];
             this.#cards[randomIndex] = temp;

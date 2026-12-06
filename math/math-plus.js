@@ -1,5 +1,3 @@
-"use strict";
-
 export class MathPlus {
     /**
      * @param {number} value
